@@ -30,6 +30,7 @@ test('main', async t => {
 			&& typeof x.memory === 'number'
 			&& (typeof x.uid === 'number' || x.uid === undefined)
 			&& typeof x.path === 'string'
+			&& typeof x.args === 'string'
 			&& (x.startTime instanceof Date || x.startTime === undefined)));
 
 		// Verify Date objects are valid (not Invalid Date)
@@ -76,6 +77,7 @@ test('custom binary', async t => {
 			t.true(record.path.includes('node'), 'Resolved path should contain node');
 		}
 
+		t.is(record.args, arguments_.join(' '));
 		t.true(record.startTime instanceof Date);
 		t.true(record.startTime <= new Date());
 
